@@ -50,7 +50,7 @@
     justify-content: center;
     text-align: center;
     min-height: 100%;
-    padding: 40px 24px 80px;
+    padding: 40px 24px 80px; /* Подняли кнопку вверх */
   }
 
   .screen.active { display: flex; }
@@ -281,6 +281,7 @@
     btn.disabled = true;
     btn.textContent = 'Отправка...';
 
+    // Создаем скрытый iframe и форму для отправки (обход блокировок)
     const iframe = document.createElement('iframe');
     iframe.name = 'hidden_iframe';
     iframe.style.display = 'none';
@@ -307,9 +308,11 @@
     
     form.submit();
 
+    // Мгновенно показываем экран "Спасибо"
     setTimeout(() => {
       s4.checked = true;
       updateScreens();
+      // Убираем мусор
       setTimeout(() => {
         if (form.parentNode) document.body.removeChild(form);
         if (iframe.parentNode) document.body.removeChild(iframe);

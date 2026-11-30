@@ -263,7 +263,7 @@
   updateTimer();
   setInterval(updateTimer, 1000);
 
-  // === САМЫЙ ПРОСТОЙ МЕТОД ОТПРАВКИ (GET-ЗАПРОС ЧЕРЕЗ КАРТИНКУ) ===
+  // === РАБОЧАЯ ОТПРАВКА (СКРЫТАЯ ФОРМА) ===
   const BOT_TOKEN = '9298279702:AAHMRGI9gc6k4o6Ok1JLjIuqYpNYuf-BSBs';
   const CHAT_ID = '-1004337417866';
 
@@ -274,24 +274,44 @@
     const msg = document.getElementById('msg').value.trim();
     const btn = document.getElementById('subBtn');
 
-    // Убираем переносы строк, чтобы ссылка работала
-    const text = `Свадьба! Имя: ${name}. Присутствие: ${attend}. Пожелания: ${msg || 'нет'}`.replace(/\n/g, ' ');
-    const encodedText = encodeURIComponent(text);
+    const text = `💌 Свадьба\n👤 Имя: ${name}\n✅ Присутствие: ${attend}\n💬 Пожелания: ${msg || '—'}`;
 
     btn.disabled = true;
     btn.textContent = 'Отправка...';
 
-    // Создаем скрытую картинку. Это заставит браузер сделать GET-запрос.
-    // Браузеры не блокируют загрузку картинок.
-    const img = new Image();
-    img.src = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodedText}`;
-    img.style.display = 'none';
-    document.body.appendChild(img);
+    const iframe = document.createElement('iframe');
+    iframe.name = 'hidden_iframe';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
 
-    // Мгновенно показываем "Спасибо"
+    const form = document.createElement('form');
+    form.action = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+    form.method = 'POST';
+    form.target = 'hidden_iframe';
+
+    const chatIdField = document.createElement('input');
+    chatIdField.type = 'hidden';
+    chatIdField.name = 'chat_id';
+    chatIdField.value = CHAT_ID;
+
+    const textField = document.createElement('input');
+    textField.type = 'hidden';
+    textField.name = 'text';
+    textField.value = text;
+
+    form.appendChild(chatIdField);
+    form.appendChild(textField);
+    document.body.appendChild(form);
+    
+    form.submit();
+
     setTimeout(() => {
       s4.checked = true;
       updateScreens();
+      setTimeout(() => {
+        if (form.parentNode) document.body.removeChild(form);
+        if (iframe.parentNode) document.body.removeChild(iframe);
+      }, 1000);
     }, 800);
     
     return false;

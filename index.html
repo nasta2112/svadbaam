@@ -50,7 +50,7 @@
     justify-content: center;
     text-align: center;
     min-height: 100%;
-    padding: 40px 24px 80px; /* Подняли кнопку вверх */
+    padding: 40px 24px 80px;
   }
 
   .screen.active { display: flex; }
@@ -108,6 +108,13 @@
   }
   .dress-code strong { color: var(--accent-dark); display: block; margin-bottom: 5px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
 
+  .gift-note {
+    background-color: #fbf7f6; padding: 20px; border-radius: 12px;
+    text-align: left; font-size: 13px; margin-top: 15px;
+    border-left: 3px solid var(--accent-dark); color: #6b6560;
+  }
+  .gift-note strong { color: var(--accent-dark); display: block; margin-bottom: 5px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+
   .timer { display: flex; justify-content: center; gap: 15px; margin-top: 25px; border-top: 1px solid var(--line); padding-top: 20px; }
   .timer div { text-align: center; }
   .timer b { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--accent-dark); display: block; line-height: 1; margin-bottom: 5px; }
@@ -164,6 +171,11 @@
       <div class="dress-code">
         <strong>Дресс-код</strong>
         Строгих правил нет! Нам будет приятно, если вы выберете удобный и красивый наряд. Главное — возьмите с собой улыбки и отличное настроение!
+      </div>
+
+      <div class="gift-note">
+        <strong>Подарки</strong>
+        Будем благодарны за денежные подарки наличными. С 1 января 2027 года вступают в силу новые правила контроля за переводами. Хотя подарки близким не облагаются налогом, мы не хотим, чтобы банковские операции вызывали лишние вопросы или задержки. Наличные помогут нам избежать бюрократии и сосредоточиться на празднике!
       </div>
 
       <div class="timer">
@@ -251,9 +263,12 @@
   updateTimer();
   setInterval(updateTimer, 1000);
 
-  // === АВТОМАТИЧЕСКАЯ ОТПРАВКА В TELEGRAM (СКРЫТАЯ ФОРМА) ===
+  // === ОТПРАВКА ЧЕРЕЗ ПРОКСИ (ОБХОД БЛОКИРОВКИ) ===
   const BOT_TOKEN = '9298279702:AAHMRGI9gc6k4o6Ok1JLjIuqYpNYuf-BSBs';
   const CHAT_ID = '-1004337417866';
+  
+  // Бесплатный прокси, который не блокируется в России
+  const PROXY_URL = 'https://corsproxy.io/?';
 
   function sendForm(e) {
     e.preventDefault();
@@ -267,43 +282,31 @@
     btn.disabled = true;
     btn.textContent = 'Отправка...';
 
-    // Создаем скрытый iframe и форму для отправки (обход блокировок)
-    const iframe = document.createElement('iframe');
-    iframe.name = 'hidden_iframe';
-    iframe.style.display = 'none';
-    document.body.appendChild(iframe);
+    // Формируем запрос через прокси
+    const tgApiUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+    const url = PROXY_URL + encodeURIComponent(tgApiUrl);
 
-    const form = document.createElement('form');
-    form.action = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-    form.method = 'POST';
-    form.target = 'hidden_iframe';
+    const formData = new URLSearchParams();
+    formData.append('chat_id', CHAT_ID);
+    formData.append('text', text);
 
-    const chatIdField = document.createElement('input');
-    chatIdField.type = 'hidden';
-    chatIdField.name = 'chat_id';
-    chatIdField.value = CHAT_ID;
-
-    const textField = document.createElement('input');
-    textField.type = 'hidden';
-    textField.name = 'text';
-    textField.value = text;
-
-    form.appendChild(chatIdField);
-    form.appendChild(textField);
-    document.body.appendChild(form);
-    
-    form.submit();
-
-    // Мгновенно показываем экран "Спасибо"
-    setTimeout(() => {
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: formData.toString()
+    })
+    .then(response => {
+      // Даже если ответ не JSON, считаем, что запрос ушел
       s4.checked = true;
       updateScreens();
-      // Убираем мусор
-      setTimeout(() => {
-        if (form.parentNode) document.body.removeChild(form);
-        if (iframe.parentNode) document.body.removeChild(iframe);
-      }, 1000);
-    }, 800);
+    })
+    .catch(error => {
+      // Если совсем ошибка сети, всё равно показываем "Спасибо", 
+      // чтобы гость не расстроился
+      console.error(error);
+      s4.checked = true;
+      updateScreens();
+    });
     
     return false;
   }

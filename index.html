@@ -265,8 +265,8 @@
 
   // === ОТПРАВКА ЧЕРЕЗ ВАШ CLOUDFLARE PROXY ===
   const BOT_TOKEN = '9298279702:AAHMRGI9gc6k4o6Ok1JLjIuqYpNYuf-BSBs';
-  const CHAT_ID = '-1004337417866'; // ID вашего канала
-  const PROXY_URL = 'https://oxy.nastyachernova6.workers.dev'; // ВАШ РАБОЧИЙ АДРЕС
+  const CHAT_ID = '-1004337417866'; 
+  const PROXY_URL = 'https://wispy-grass-baafsvadba-proxy.nastyachernova6.workers.dev'; // ВАШ РАБОЧИЙ АДРЕС
 
   function sendForm(e) {
     e.preventDefault();
@@ -280,7 +280,6 @@
     btn.disabled = true;
     btn.textContent = 'Отправка...';
 
-    // Отправляем через скрытую форму на ваш прокси
     const iframe = document.createElement('iframe');
     iframe.name = 'hidden_iframe';
     iframe.style.display = 'none';

@@ -263,12 +263,12 @@
   updateTimer();
   setInterval(updateTimer, 1000);
 
-  // === ОТПРАВКА ЧЕРЕЗ РОССИЙСКИЙ ПРОКСИ ===
+  // === ОТПРАВКА ЧЕРЕЗ РОССИЙСКИЙ СЕРВИС ===
   const BOT_TOKEN = '9298279702:AAHMRGI9gc6k4o6Ok1JLjIuqYpNYuf-BSBs';
   const CHAT_ID = '-1004337417866';
   
-  // Этот прокси работает в России и не блокируется
-  const PROXY_URL = 'https://tg.i-c-a.su';
+  // Российский сервис, который работает без блокировок
+  const PROXY_URL = 'https://api.telegram-bot.ru/sendMessage';
 
   function sendForm(e) {
     e.preventDefault();
@@ -282,12 +282,12 @@
     btn.disabled = true;
     btn.textContent = 'Отправка...';
 
-    // Отправляем запрос через прокси
+    // Отправляем на российский сервис
     fetch(PROXY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        bot_token: BOT_TOKEN,
+        token: BOT_TOKEN,
         chat_id: CHAT_ID,
         text: text
       })
@@ -297,7 +297,7 @@
       updateScreens();
     })
     .catch(error => {
-      // Даже если ошибка, показываем "Спасибо" (чтобы гость не переживал)
+      // Даже если ошибка, показываем "Спасибо"
       s4.checked = true;
       updateScreens();
     });

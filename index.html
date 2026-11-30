@@ -263,9 +263,9 @@
   updateTimer();
   setInterval(updateTimer, 1000);
 
-  // === РАБОЧАЯ ОТПРАВКА (СКРЫТАЯ ФОРМА) ===
-  const BOT_TOKEN = '9298279702:AAHMRGI9gc6k4o6Ok1JLjIuqYpNYuf-BSBs';
-  const CHAT_ID = '-1004337417866';
+  // === ОТПРАВКА ЧЕРЕЗ ВК ===
+  // ВАША ССЫЛКА НА ВК
+  const VK_LINK = 'https://vk.ru/nastsws';
 
   function sendForm(e) {
     e.preventDefault();
@@ -274,45 +274,20 @@
     const msg = document.getElementById('msg').value.trim();
     const btn = document.getElementById('subBtn');
 
+    // Формируем текст
     const text = `💌 Свадьба\n👤 Имя: ${name}\n✅ Присутствие: ${attend}\n💬 Пожелания: ${msg || '—'}`;
+    const encodedText = encodeURIComponent(text);
 
-    btn.disabled = true;
-    btn.textContent = 'Отправка...';
+    // Открываем диалог с вами в ВК
+    // Ссылка vk.me позволяет открыть диалог с пользователем
+    const vkUrl = `https://vk.me/nastsws?text=${encodedText}`;
+    window.open(vkUrl, '_blank');
 
-    const iframe = document.createElement('iframe');
-    iframe.name = 'hidden_iframe';
-    iframe.style.display = 'none';
-    document.body.appendChild(iframe);
-
-    const form = document.createElement('form');
-    form.action = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-    form.method = 'POST';
-    form.target = 'hidden_iframe';
-
-    const chatIdField = document.createElement('input');
-    chatIdField.type = 'hidden';
-    chatIdField.name = 'chat_id';
-    chatIdField.value = CHAT_ID;
-
-    const textField = document.createElement('input');
-    textField.type = 'hidden';
-    textField.name = 'text';
-    textField.value = text;
-
-    form.appendChild(chatIdField);
-    form.appendChild(textField);
-    document.body.appendChild(form);
-    
-    form.submit();
-
+    btn.textContent = 'Открываем ВК...';
     setTimeout(() => {
       s4.checked = true;
       updateScreens();
-      setTimeout(() => {
-        if (form.parentNode) document.body.removeChild(form);
-        if (iframe.parentNode) document.body.removeChild(iframe);
-      }, 1000);
-    }, 800);
+    }, 1000);
     
     return false;
   }

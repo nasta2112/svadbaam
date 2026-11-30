@@ -50,7 +50,7 @@
     justify-content: center;
     text-align: center;
     min-height: 100%;
-    padding: 40px 24px 80px; /* Подняли кнопку вверх */
+    padding: 40px 24px 80px;
   }
 
   .screen.active { display: flex; }
@@ -108,7 +108,6 @@
   }
   .dress-code strong { color: var(--accent-dark); display: block; margin-bottom: 5px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
 
-  /* БЛОК ПРО ПОДАРКИ */
   .gift-note {
     background-color: #fbf7f6; padding: 20px; border-radius: 12px;
     text-align: left; font-size: 13px; margin-top: 15px;
@@ -174,7 +173,6 @@
         Строгих правил нет! Нам будет приятно, если вы выберете удобный и красивый наряд. Главное — возьмите с собой улыбки и отличное настроение!
       </div>
 
-      <!-- БЛОК ПРО ПОДАРКИ (ДОБАВЛЕН) -->
       <div class="gift-note">
         <strong>Подарки</strong>
         Будем благодарны за денежные подарки наличными. С 1 января 2027 года вступают в силу новые правила контроля за переводами. Хотя подарки близким не облагаются налогом, мы не хотим, чтобы банковские операции вызывали лишние вопросы или задержки. Наличные помогут нам избежать бюрократии и сосредоточиться на празднике!
@@ -226,7 +224,6 @@
 </div>
 
 <script>
-  // === ВСЯ ЛОГИКА ПЕРЕКЛЮЧЕНИЯ ЭКРАНОВ ОСТАЛАСЬ БЕЗ ИЗМЕНЕНИЙ ===
   const s1 = document.getElementById('s1');
   const s2 = document.getElementById('s2');
   const s3 = document.getElementById('s3');
@@ -266,7 +263,7 @@
   updateTimer();
   setInterval(updateTimer, 1000);
 
-  // === ОТПРАВКА В TELEGRAM (ТОЧНО ТАКАЯ ЖЕ, КАК РАБОТАЛА РАНЬШЕ) ===
+  // === ОТПРАВКА В TELEGRAM (РАБОЧАЯ ВЕРСИЯ) ===
   const BOT_TOKEN = '9298279702:AAHMRGI9gc6k4o6Ok1JLjIuqYpNYuf-BSBs';
   const CHAT_ID = '-1004337417866';
 
